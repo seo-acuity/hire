@@ -1,56 +1,21 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>التقييم العملي: Senior SEO | SEO Acuity</title><meta name="description" content="تقييم عملي لوظيفة Senior SEO في SEO Acuity: 30 دقيقة من مهام العمل اليومي."><meta name="robots" content="noindex"><meta property="og:title" content="التقييم العملي: Senior SEO | SEO Acuity"><meta property="og:description" content="تقييم عملي لوظيفة Senior SEO في SEO Acuity: 30 دقيقة من مهام العمل اليومي."><meta property="og:type" content="website"><meta property="og:url" content="https://seo-acuity.github.io/hire/"><meta property="og:image" content="https://seo-acuity.github.io/hire/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;700&display=swap"><style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#122733);--ink:light-dark(#1d384b,#e8f2f3);--soft:light-dark(#eef7f6,#1d384b);--mute:light-dark(#526b77,#a9c3cb);--line:light-dark(#bcd3d3,#3d6074);--petrol:#1d384b;--coral:#1f9e99}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.75 Cairo,Tahoma,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Cairo,Tahoma,sans-serif;line-height:1.35;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px);line-height:1.2}h2{font-size:clamp(25px,3vw,34px)}h3{font-size:19px}h2:focus{outline:0}
-p{margin:0 0 14px;max-width:66ch}.pad{padding-inline:max(5vw,16px)}.in{max-width:1160px;margin-inline:auto;width:100%}
-.hero{flex:1;background:var(--petrol);color:#fff;display:grid;align-items:center;padding-block:36px}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}.hero p{color:#d6e8e8;font-size:19px;margin-top:14px}.hero svg{width:100%;height:auto;display:block}
-.hero form{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.hero input{flex:1 1 220px;border-color:#fff;background:#fff;color:#10272b}.hero label{color:#fff}
-label.t{display:block;font-weight:600;font-size:16px;margin:18px 0 6px}
-input[type=text],input[type=email],textarea{width:100%;font:16px/1.65 Cairo,Tahoma,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:11px 13px;min-height:48px}textarea{resize:vertical;min-height:120px;display:block}
-button{font:600 16px Cairo,Tahoma,sans-serif;min-height:48px;padding:8px 24px;border-radius:6px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}button.main{background:var(--coral);border-color:var(--coral);color:#2a0d05}button.link{border:0;padding:6px 0;text-decoration:underline;font-weight:400;font-size:15px}
-:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-header{background:var(--petrol);color:#fff;padding-block:12px}header .in{display:flex;gap:18px;align-items:center;justify-content:space-between;font-size:15px}.prog{height:6px;background:#2d5066}.prog i{display:block;height:100%;background:var(--coral);transition:width .25s}
-main{flex:1;padding-block:34px 44px}.q{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 48px;align-items:start}.q>.top{grid-column:1/-1}.q .top p{font-size:19px;margin:12px 0 0;max-width:74ch}.kind{color:var(--mute);font-size:15px;margin-bottom:4px}.solo{max-width:800px}
-.ev{border:1px solid var(--line);border-radius:6px;overflow:hidden}.tabs{display:flex;overflow-x:auto;background:var(--soft)}.tabs button{flex:none;border:0;border-radius:0;border-bottom:3px solid transparent;padding:8px 16px;font-size:15px;font-weight:400}.tabs [aria-selected=true]{border-color:var(--coral);font-weight:700;background:var(--bg)}
-pre{margin:0;padding:18px;direction:ltr;text-align:left;font:14px/1.75 "IBM Plex Mono",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:210px}
-.opt{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1px solid var(--line);border-radius:6px;margin:10px 0;cursor:pointer}.opt:has(:checked){border-color:var(--coral);box-shadow:inset 0 0 0 1px var(--coral)}.opt input{margin-top:5px}
-input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--coral);flex:none;margin:0}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:start;padding:11px 8px;border-bottom:1px solid var(--line)}thead th{font-size:14px;color:var(--mute)}
-blockquote{margin:0;padding:24px;background:var(--petrol);color:#fff;font-size:20px;border-radius:6px}
-.claim{background:var(--soft);border-radius:6px;padding:16px 18px;margin:12px 0}.claim p{margin:0 0 6px}.ch{display:flex;gap:8px 26px;flex-wrap:wrap;margin-bottom:8px}.ch label{display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer;font-weight:600}
-.how{margin:22px 0 28px;padding-inline-start:22px}.how li{margin-bottom:12px}.how b{display:block}.big{font-size:19px;padding:12px 34px}main .in.solo{max-width:760px}.q h3{margin-bottom:10px}.ans{background:var(--soft);border-radius:6px;padding:18px 20px 22px}.ans .claim,.ans .opt{background:var(--bg)}.top h2{font-size:clamp(25px,3.2vw,36px)}
-footer{border-top:1px solid var(--line);padding-block:12px;position:sticky;bottom:0;background:var(--bg)}footer .in{display:flex;justify-content:space-between;align-items:center;gap:12px}footer span{color:var(--mute);font-size:14px;text-align:center}
-.rev{list-style:none;padding:0;margin:20px 0}.rev button{width:100%;display:flex;justify-content:space-between;gap:12px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 4px;font-weight:400;text-align:start}.rev b{white-space:nowrap;font-size:15px}.rev .no{color:light-dark(#b32708,#ff9b82)}
-.tb{overflow-x:auto;padding:4px 14px 10px}.tb table,.q>div table{font-size:15px}.tw{margin-top:22px;padding-top:18px;border-top:2px solid var(--coral)}.tw h3{outline:0}#tm{margin:8px 0 0;font-weight:600}textarea[readonly]:not(#out){background:none}.q>.top~div pre{font-size:13px}
-#out{margin-top:16px;min-height:220px}
-@media(max-width:820px){.hero .in,.q{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:380px;margin:auto}pre{min-height:0}table{font-size:14px}th,td{padding-inline:4px}footer span{display:none}main{padding-top:24px}}
-@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
-
-button.main{background:#33ded5;border-color:#33ded5;color:#12283a}button.main:hover:not([disabled]){background:#5be7df}header img{height:36px;width:auto;display:block}h1{font-weight:800}h2{font-weight:700}.kind{color:light-dark(#157a76,#33ded5);font-weight:700}
-.hero{position:relative;overflow:hidden;min-height:100vh;align-content:center}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%}.hero:before{width:620px;height:620px;background:#24485e;top:-260px;left:-160px}.hero:after{width:300px;height:300px;background:#1f9e99;bottom:-150px;left:-90px}.hero .in{position:relative;z-index:1;grid-template-columns:minmax(0,1.15fr) minmax(0,420px);gap:64px}.hero .logo{height:64px;width:auto;margin-bottom:44px;display:block}.hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.35}.hero p{color:#cfe8e6;max-width:52ch}
-.facts{display:flex;gap:36px;margin:30px 0 0;padding:0}.facts div{display:flex;flex-direction:column-reverse}.facts dd{margin:0;font-weight:800;font-size:30px;line-height:1.3;color:#33ded5}.facts dt{color:#cfe8e6;font-size:15px}
-.card{background:#fff;color:#1d384b;border-radius:14px;padding:30px 30px 26px}.card h2{font-size:23px}.hero .card form{display:block;margin:0}.hero .card label{color:#1d384b}.hero .card input{border-color:#7f99a5;background:#fff;color:#1d384b}.card .main{width:100%;margin-top:14px;font-size:18px}.hero .card p{color:#526b77;font-size:15px;margin:14px 0 0}
-@media(max-width:820px){.hero{padding-block:32px}.hero .in{grid-template-columns:minmax(0,1fr);gap:32px}.hero .logo{height:48px;margin-bottom:28px}.facts{gap:26px}.facts dd{font-size:24px}.hero:before{width:420px;height:420px;top:-240px}.hero:after{display:none}header img{height:28px}header .r{gap:10px;font-size:14px}}
-
-header{position:sticky;top:0;z-index:2}.clock{font:700 20px/1 "IBM Plex Mono",monospace;direction:ltr;padding:9px 14px;border-radius:6px;background:#fff;color:#1d384b}.clock.low{background:#ffc46b;color:#1d384b}header .r{display:flex;gap:16px;align-items:center}.warn{font-weight:600}#err{color:light-dark(#b32708,#ff9b82);font-weight:600}button[disabled]{opacity:.55;cursor:default}
-#cf{max-width:320px}#resend{margin-inline-end:20px}#otp{font:700 24px/1.4 monospace;letter-spacing:6px;text-align:center}.card #err{margin:10px 0 0;color:#b32708}.card #err:empty{display:none}</style></head><body dir="rtl"><div id="app" style="display:contents"></div><div id="say" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div><script>let CODE = ''; const API = 'https://script.google.com/macros/s/AKfycbz8k5qi9S-urzZLDoBzyKiq7NX6yFtg0rliqwUYZpt4jlR6wq0IASEmPDBkRJcSCdzG/exec', OPEN = API.startsWith('http'), KEY = 'seo-acuity-hire', app = document.getElementById('app');
-document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl';
+'use strict';
+let CODE = '', CAND = '';
+ const API = '/test/api', KEY = 'seo-acuity-hire', app = document.getElementById('app');
 let email = '', known = false, Q = [], V = {}, step = -2, name = '', info = {}, deadline = 0, dirty = false, saving = false, ended = false, status = 'تُحفظ إجاباتك تلقائيًا', said = {};
-const LOGO = '<img src="logo.png" alt="SEO Acuity">';
+const LOGO = '<img src="/assets/logo.svg" alt="SEO Acuity">';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store = (v) => { try { v === undefined ? 0 : v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } };
+const keep = (k, v) => { try { if (v) localStorage.setItem(k, v); return localStorage.getItem(k) || ''; } catch (e) { return v || ''; } };
 const post = async (fn, args) => {
   const c = new AbortController(), t = setTimeout(() => c.abort(), 40000);
   try {
-    const r = await fetch(API, {method:'POST', body:JSON.stringify({fn, args}), headers:{'Content-Type':'text/plain;charset=utf-8'}, signal:c.signal, credentials:'omit'});
+    const r = await fetch(API, {method:'POST', body:JSON.stringify({fn, args, c:CAND}), headers:{'Content-Type':'application/json'}, signal:c.signal, credentials:'omit'});
     const j = await r.json();
     if (j.status === 'error') throw new Error('server');
     return j;
   } finally { clearTimeout(t); }
 };
-const call = (fn, ...a) => OPEN ? post(fn, [CODE, ...a]) : new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](CODE, ...a));
+const call = (fn, ...a) => post(fn, [CODE, ...a]);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const val = (k) => V[k] || '';
 const firstKeys = (q) => [...(q.opts ? [`q${q.id}p`] : []), ...(q.f || []).map(([k]) => `q${q.id}${k}`)];
@@ -72,7 +37,7 @@ const shell = (label, pct, body, back, next, nextLabel) => `<header class="pad">
 
 const draw = () => {
   if (step === -2) {
-    app.innerHTML = `<section class="hero pad"><div class="in"><div>${LOGO.replace('<img', '<img class="logo"')}<h1>التقييم العملي لوظيفة Senior SEO</h1><p>مهام من واقع عملنا اليومي في SEO Acuity: تحليل البيانات، والتشخيص التقني، والأتمتة، وتحديد الأولويات.</p><dl class="facts"><div><dt>مدة التقييم</dt><dd>${info.minutes} دقيقة</dd></div><div><dt>عدد المهام</dt><dd>${info.tasks}</dd></div><div><dt>المحاولات</dt><dd>مرة واحدة</dd></div></dl></div><div class="card"><h2>بيانات المتقدم</h2><form id="f"><label class="t" for="name">الاسم الكامل</label><input type="text" id="name" autocomplete="name" maxlength="80" required value="${esc(name)}">${OPEN && !CODE ? `<label class="t" for="email">البريد الإلكتروني</label><input type="email" id="email" dir="ltr" autocomplete="email" maxlength="120" required value="${esc(email)}">` : ''}<button class="main">متابعة</button><p id="err" role="alert"></p></form><p>${OPEN && !CODE ? 'سنرسل رمز دخول إلى بريدك. لن يبدأ الوقت الآن.' : 'لن يبدأ الوقت الآن. ستقرأ التعليمات أولًا.'}</p></div></div></section>`;
+    app.innerHTML = `<section class="hero pad"><div class="in"><div>${LOGO.replace('<img', '<img class="logo"')}<h1>التقييم العملي لوظيفة Senior SEO</h1><p>مهام من واقع عملنا اليومي في SEO Acuity: تحليل البيانات، والتشخيص التقني، والأتمتة، وتحديد الأولويات.</p><dl class="facts"><div><dt>مدة التقييم</dt><dd>${info.minutes} دقيقة</dd></div><div><dt>عدد المهام</dt><dd>${info.tasks}</dd></div><div><dt>المحاولات</dt><dd>مرة واحدة</dd></div></dl></div><div class="card"><h2>بيانات المتقدم</h2><form id="f"><label class="t" for="name">الاسم الكامل</label><input type="text" id="name" autocomplete="name" maxlength="80" required value="${esc(name)}">${!CODE ? `<label class="t" for="email">البريد الإلكتروني</label><input type="email" id="email" dir="ltr" autocomplete="email" maxlength="120" required value="${esc(email)}">` : ''}<button class="main">متابعة</button><p id="err" role="alert"></p></form><p>${!CODE ? 'سنرسل رمز دخول إلى بريدك. لن يبدأ الوقت الآن.' : 'لن يبدأ الوقت الآن. ستقرأ التعليمات أولًا.'}</p></div></div></section>`;
     return;
   }
   if (step === -3) {
@@ -80,7 +45,7 @@ const draw = () => {
     return;
   }
   if (step === -1) {
-    app.innerHTML = plain(`مرحبًا ${esc(name)}`, 'اقرأ التعليمات أولًا. تظهر الأسئلة ويبدأ الوقت عند الضغط على زر البدء.', `<ul class="how"><li><b>${info.tasks} مهام في ${info.minutes} دقيقة.</b> جميعها عن عميل افتراضي اسمه Lumbra Home، وهو متجر كنب في السعودية.</li><li><b>لديك محاولة واحدة.</b> لا يتوقف الوقت عند إغلاق الصفحة. إذا انقطع الاتصال، افتح الرابط نفسه${OPEN ? ' بالبريد نفسه' : ''} وأكمل من حيث توقفت.</li><li><b>الإجابات المختصرة المدعومة بدليل هي الأفضل.</b> نقيّم طريقة التفكير، لا طول الإجابة.</li>${info.twists ? `<li><b>بعض المهام تكشف معلومة جديدة بعد إجابتك.</b> عندها تُقفل إجابتك الأولى، ونسألك هل تغيّر رأيك.</li>` : ''}<li><b>جميع الأدوات مسموحة، ومنها الـ AI.</b> نطلب منك فقط توضيح ما استخدمته، وسنناقش إجاباتك في مكالمة.</li><li><b>تصلنا إجاباتك تلقائيًا</b> عند التسليم أو عند انتهاء الوقت.</li></ul><p><button class="main big" id="begin">ابدأ التقييم</button></p><p id="err" role="alert"></p>${known ? '' : '<button class="link" data-go="-2">تعديل الاسم</button>'}`);
+    app.innerHTML = plain(`مرحبًا ${esc(name)}`, 'اقرأ التعليمات أولًا. تظهر الأسئلة ويبدأ الوقت عند الضغط على زر البدء.', `<ul class="how"><li><b>${info.tasks} مهام في ${info.minutes} دقيقة.</b> جميعها عن عميل افتراضي اسمه Lumbra Home، وهو متجر كنب في السعودية.</li><li><b>لديك محاولة واحدة.</b> لا يتوقف الوقت عند إغلاق الصفحة. إذا انقطع الاتصال، افتح الرابط نفسه بالبريد نفسه وأكمل من حيث توقفت.</li><li><b>الإجابات المختصرة المدعومة بدليل هي الأفضل.</b> نقيّم طريقة التفكير، لا طول الإجابة.</li>${info.twists ? `<li><b>بعض المهام تكشف معلومة جديدة بعد إجابتك.</b> عندها تُقفل إجابتك الأولى، ونسألك هل تغيّر رأيك.</li>` : ''}<li><b>جميع الأدوات مسموحة، ومنها الـ AI.</b> نطلب منك فقط توضيح ما استخدمته، وسنناقش إجاباتك في مكالمة.</li><li><b>تصلنا إجاباتك تلقائيًا</b> عند التسليم أو عند انتهاء الوقت.</li></ul><p><button class="main big" id="begin">ابدأ التقييم</button></p><p id="err" role="alert"></p>${known ? '' : '<button class="link" data-go="-2">تعديل الاسم</button>'}`);
     return;
   }
   const N = Q.length;
@@ -129,13 +94,13 @@ const load = (r) => {
   if (r.status === 'running') { Q = r.questions; V = {...r.answers, ...V}; name = r.name; sync(r); go(0); }
   else if (r.status === 'done') { ended = true; store(''); app.innerHTML = plain('تم تسليم هذا التقييم من قبل', 'لكل متقدم محاولة واحدة. إذا واجهت مشكلة، فتواصل مع من أرسل إليك الرابط.'); }
   else if (r.status === 'new') { info = r; if (r.name) { name = r.name; known = true; go(-1); } else draw(); }
-  else if (OPEN && store()) { store(''); CODE = ''; home(); }
+  else if (store()) { store(''); CODE = ''; home(); }
   else app.innerHTML = plain('هذا الرابط غير صالح', 'استخدم الرابط الشخصي المرسل إليك، وتأكد من نسخه كاملًا.');
 };
 
 const ERR = {
   bademail: 'تحقق من الاسم والبريد الإلكتروني.', limit: 'تعذّر إرسال رمز جديد اليوم. حاول غدًا أو تواصل مع من أرسل إليك الرابط.',
-  wrong: 'الرمز غير صحيح. تحقق منه وحاول مرة أخرى.', expired: 'انتهت صلاحية الرمز. اطلب رمزًا جديدًا.', net: 'تعذّر الاتصال. حاول مرة أخرى.',
+  wrong: 'الرمز غير صحيح. تحقق منه وحاول مرة أخرى.', expired: 'انتهت صلاحية الرمز. اطلب رمزًا جديدًا.', net: 'تعذّر الاتصال. حاول مرة أخرى.', busy: 'محاولات كثيرة خلال وقت قصير. حاول مرة أخرى بعد ساعة.',
 };
 const fail = (k) => { const e = document.getElementById('err'); if (e) e.textContent = ERR[k] || ERR.net; };
 const busy = async (b, t, fn) => { const old = b.textContent; b.disabled = true; b.textContent = t; fail0(); try { await fn(); } catch (x) { fail('net'); } b.disabled = false; b.textContent = old; };
@@ -198,6 +163,9 @@ setInterval(tick, 500);
 setInterval(save, 15000);
 addEventListener('beforeunload', (e) => { if (step >= 0 && !ended) e.preventDefault(); });
 app.innerHTML = plain('لحظة من فضلك', 'جارٍ فتح التقييم.');
-if (OPEN) CODE = (new URLSearchParams(location.search).get('id') || '').replace(/[^a-z0-9]/gi, '').slice(0, 20) || store();
-if (OPEN && !CODE) home(); else (async () => { for (let i = 0; i < 3; i++) { try { load(await call('getState')); return; } catch (e) { await wait(1500); } } app.innerHTML = plain('تعذّر فتح الصفحة', 'تحقق من الاتصال وأعد تحميل الصفحة.'); })();
-</script></body></html>
+// ?c = the candidate's personal link, ?id = the access code (old links). Both leave the address bar at once.
+const url = new URLSearchParams(location.search);
+CAND = keep(KEY + '-c', (url.get('c') || '').replace(/[^a-f0-9-]/gi, '').slice(0, 60));
+CODE = (url.get('id') || '').replace(/[^a-z0-9]/gi, '').slice(0, 20) || store();
+if (location.search) history.replaceState(null, '', '/test');
+if (!CODE) home(); else (async () => { for (let i = 0; i < 3; i++) { try { load(await call('getState')); return; } catch (e) { await wait(1500); } } app.innerHTML = plain('تعذّر فتح الصفحة', 'تحقق من الاتصال وأعد تحميل الصفحة.'); })();
