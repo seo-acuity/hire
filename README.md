@@ -1,3 +1,3 @@
-# SEO Acuity hiring assessment
+# hire
 
-Static page served by GitHub Pages at https://seo-acuity.github.io/hire/
+This branch only redirects the old test link (GitHub Pages) to https://careers.seoacuity.com/test. The site is on branch `careers`.
