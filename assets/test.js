@@ -6,6 +6,8 @@ const LOGO = '<img src="/assets/logo.svg" alt="SEO Acuity">';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store = (v) => { try { v === undefined ? 0 : v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } };
 const keep = (k, v) => { try { if (v) localStorage.setItem(k, v); return localStorage.getItem(k) || ''; } catch (e) { return v || ''; } };
+// the personal link belongs to one attempt: the next person on this browser must not inherit it
+const forget = () => { try { localStorage.removeItem(KEY + '-c'); } catch (e) { /* private mode */ } };
 const post = async (fn, args) => {
   const c = new AbortController(), t = setTimeout(() => c.abort(), 40000);
   try {
@@ -62,7 +64,7 @@ const draw = () => {
 };
 const go = (n) => { step = n; draw(); scrollTo(0, 0); const h = app.querySelector('h2'); if (h) h.focus({preventScroll:true}); };
 
-const finished = (late) => { ended = true; store(''); app.innerHTML = plain(late ? 'انتهى الوقت، وتم استلام إجاباتك' : 'تم استلام إجاباتك، شكرًا لك', 'يمكنك إغلاق الصفحة. سيراجع فريق SEO Acuity إجاباتك ويتواصل معك.'); const h = app.querySelector('h2'); if (h) h.focus(); };
+const finished = (late) => { ended = true; store(''); forget(); app.innerHTML = plain(late ? 'انتهى الوقت، وتم استلام إجاباتك' : 'تم استلام إجاباتك، شكرًا لك', 'يمكنك إغلاق الصفحة. سيراجع فريق SEO Acuity إجاباتك ويتواصل معك.'); const h = app.querySelector('h2'); if (h) h.focus(); };
 const send = async (late) => {
   if (ended) return;
   ended = true;
@@ -92,7 +94,7 @@ const tick = () => {
 };
 const load = (r) => {
   if (r.status === 'running') { Q = r.questions; V = {...r.answers, ...V}; name = r.name; sync(r); go(0); }
-  else if (r.status === 'done') { ended = true; store(''); app.innerHTML = plain('تم تسليم هذا التقييم من قبل', 'لكل متقدم محاولة واحدة. إذا واجهت مشكلة، فتواصل مع من أرسل إليك الرابط.'); }
+  else if (r.status === 'done') { ended = true; store(''); forget(); app.innerHTML = plain('تم تسليم هذا التقييم من قبل', 'لكل متقدم محاولة واحدة. إذا واجهت مشكلة، فتواصل مع من أرسل إليك الرابط.'); }
   else if (r.status === 'new') { info = r; if (r.name) { name = r.name; known = true; go(-1); } else draw(); }
   else if (store()) { store(''); CODE = ''; home(); }
   else app.innerHTML = plain('هذا الرابط غير صالح', 'استخدم الرابط الشخصي المرسل إليك، وتأكد من نسخه كاملًا.');
@@ -167,5 +169,6 @@ app.innerHTML = plain('لحظة من فضلك', 'جارٍ فتح التقييم.
 const url = new URLSearchParams(location.search);
 CAND = keep(KEY + '-c', (url.get('c') || '').replace(/[^a-f0-9-]/gi, '').slice(0, 60));
 CODE = (url.get('id') || '').replace(/[^a-z0-9]/gi, '').slice(0, 20) || store();
+if (url.get('id')) store(CODE);   // the address bar loses it below, a reload must still find it
 if (location.search) history.replaceState(null, '', '/test');
 if (!CODE) home(); else (async () => { for (let i = 0; i < 3; i++) { try { load(await call('getState')); return; } catch (e) { await wait(1500); } } app.innerHTML = plain('تعذّر فتح الصفحة', 'تحقق من الاتصال وأعد تحميل الصفحة.'); })();

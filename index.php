@@ -36,12 +36,13 @@ if ($path === '/test/api') {
     $in = strlen($raw) > 200000 ? null : json_decode($raw, true);
     $fn = is_array($in) ? (string)($in['fn'] ?? '') : ''; $args = is_array($in['args'] ?? null) ? array_values($in['args']) : null;
     if (!in_array($fn, ENGINE_FN, true) || $args === null) { $bad(400); exit; }
+    if (!allow('test', client_ip(), 3000)) { $bad(200, 'busy'); exit; }
     // register sends an email, verify guesses a code: a few an hour per visitor
     if (($fn === 'register' && !allow('register', client_ip(), 12)) || ($fn === 'verify' && !allow('verify', client_ip(), 40))) { $bad(200, 'busy'); exit; }
     $res = engine($fn, $args);
     if (!$res) { $bad(502); exit; }
     answer_and_continue(json_encode($res, JSON_UNESCAPED_UNICODE));
-    if (!in_array($fn, ['config', 'register'], true)) note(['fn' => $fn, 'args' => $args, 'res' => $res, 'c' => substr((string)($in['c'] ?? ''), 0, 60), 'at' => time()]);
+    if (!in_array($fn, ['config', 'register'], true) && in_array($res['status'] ?? '', ['ok', 'new', 'running', 'done'], true)) note(['fn' => $fn, 'args' => $args, 'res' => $res, 'c' => substr((string)($in['c'] ?? ''), 0, 60), 'at' => time()]);
     exit;
 }
 
@@ -49,17 +50,21 @@ $data = site_data();
 $job = null; $err = ''; $done = false; $old = [];
 if (preg_match('~^/jobs/([a-z0-9-]{1,80})$~', $path, $m)) {
     foreach ($data['jobs'] ?? [] as $j) if ($j['slug'] === $m[1]) $job = $j;
+    $done = $job && !$isPost && isset($_GET['sent']);
     if ($job && $isPost) {
         $old = array_map(fn($v) => is_string($v) ? $v : '', $_POST);
         $f = $_FILES['cv'] ?? null;
         if (!$_POST || in_array($f['error'] ?? 0, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true) || ($f['size'] ?? 0) > 5 * 1024 * 1024) $err = 'يجب أن يكون حجم السيرة الذاتية أقل من 5 ميجابايت.';
         elseif (trim($old['website'] ?? '') !== '') $done = true;   // hidden field, only bots fill it
-        elseif (($err = token_error($old['_t'] ?? '')) === '') {
-            $cv = $f && $f['error'] === UPLOAD_ERR_OK && is_uploaded_file($f['tmp_name']) ? base64_encode((string)file_get_contents($f['tmp_name'])) : '';
-            $r = hub(['act' => 'apply', 'job' => $job['slug'], 'ip' => client_ip(), 'cv' => $cv, 'fields' => array_intersect_key($old, array_flip(['name', 'email', 'phone', 'linkedin', 'cv_url', 'expected_salary', 'past_work', 'cover_note']))], 60);
+        elseif (($err = token_error($old['_t'] ?? '')) !== '') { /* shown above the form */ }
+        elseif (!$f || $f['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($f['tmp_name']) || !str_starts_with($cv = (string)file_get_contents($f['tmp_name']), '%PDF-')) $err = 'ارفع سيرتك الذاتية (CV) بصيغة PDF.';
+        elseif (!allow('apply', client_ip(), 20)) $err = 'أرسلت أكثر من طلب خلال وقت قصير. حاول مرة أخرى بعد ساعة.';
+        else {
+            $r = hub(['act' => 'apply', 'job' => $job['slug'], 'ip' => client_ip(), 'cv' => base64_encode($cv), 'fields' => array_intersect_key($old, array_flip(['name', 'email', 'phone', 'linkedin', 'cv_url', 'expected_salary', 'past_work', 'cover_note']))], 60);
             $done = !empty($r['ok']);
             if (!$done) $err = (string)($r['error'] ?? '') ?: 'تعذّر إرسال الطلب الآن. حاول مرة أخرى بعد دقائق.';
         }
+        if ($done) { header('Location: /jobs/' . $job['slug'] . '?sent=1#apply', true, 303); exit; }   // a refresh must not send it twice
     }
 } elseif ($path !== '/') http_response_code(404);
 if ($path !== '/' && !$job) http_response_code($data ? 404 : 503);

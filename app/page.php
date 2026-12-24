@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /** Jobs list, one job, or "not found". @var ?array $data @var ?array $job @var string $err @var bool $done @var array $old @var string $path */
-const MODE = ['onsite' => 'من المقر', 'remote' => 'عن بُعد', 'hybrid' => 'هجين'];
+const MODE = ['onsite' => 'من المكتب', 'remote' => 'عن بُعد', 'hybrid' => 'هجين'];
 const EMPLOY = ['full_time' => 'دوام كامل', 'part_time' => 'دوام جزئي', 'freelance' => 'عمل حر'];
 $facts = fn(array $j) => array_values(array_filter([$j['department'] ?? '', $j['location'] ?? '', MODE[$j['work_mode'] ?? ''] ?? '', EMPLOY[$j['employment_type'] ?? ''] ?? '']));
 /** Job text as typed in the hiring system: "•" and "1." lines = list items, a short line ending in ":" or "؟" = heading. $list: every other line is an item too. */
@@ -46,10 +46,10 @@ $css = '/assets/style.css?v=' . filemtime(dirname(__DIR__) . '/assets/style.css'
 <?php if ($job): ?>
 <h1><?= h($job['title']) ?></h1>
 <ul class="tags"><?php foreach ($facts($job) as $f): ?><li><bdi><?= h($f) ?></bdi></li><?php endforeach; ?></ul>
-<?php if (!$done): ?><a class="btn" href="#apply">قدّم على الوظيفة</a><?php endif; ?>
+<?php if (!$done): ?><a class="btn" href="#apply">تقدّم للوظيفة</a><?php endif; ?>
 <?php elseif ($home): ?>
 <h1>انضم إلى فريق تُقاس نتيجة عمله</h1>
-<p>نبني في SEO Acuity أنظمة نمو عضوي لعملاء في الخليج وأوروبا وأمريكا. إذا كنت تحب العمل الذي تظهر نتيجته بالأرقام، فتصفّح الوظائف المفتوحة وقدّم على ما يناسبك.</p>
+<p>نبني في SEO Acuity أنظمة نمو عضوي لعملاء في الخليج وأوروبا وأمريكا. إذا كنت تحب العمل الذي تظهر نتيجته بالأرقام، فتصفّح الوظائف المفتوحة وتقدّم لما يناسبك.</p>
 <?php else: ?>
 <h1><?= $data ? 'هذه الصفحة غير موجودة' : 'الصفحة غير متاحة مؤقتًا' ?></h1>
 <p><?= $data ? 'ربما أُغلق التقديم على الوظيفة أو تغيّر الرابط. هذه هي الوظائف المفتوحة الآن.' : 'نعمل على إعادتها. حاول مرة أخرى بعد دقائق.' ?></p>
@@ -66,7 +66,7 @@ $css = '/assets/style.css?v=' . filemtime(dirname(__DIR__) . '/assets/style.css'
 <section class="card" id="apply">
 <?php if ($done): ?><div class="ok" role="status"><h2>استلمنا طلبك</h2><p>سنراجعه ونتواصل معك قريبًا. بالتوفيق!</p></div>
 <?php else: ?>
-<h2>قدّم على الوظيفة</h2>
+<h2>تقدّم للوظيفة</h2>
 <?php if ($err): ?><p class="err" role="alert" id="err"><?= h($err) ?><?php if (!empty($old['name'])): ?> <b>أعد اختيار ملف السيرة الذاتية قبل الإرسال.</b><?php endif; ?></p><?php endif; ?>
 <form method="post" action="/jobs/<?= h($job['slug']) ?>#apply" enctype="multipart/form-data"><input type="hidden" name="_t" value="<?= h(form_token()) ?>">
 <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>

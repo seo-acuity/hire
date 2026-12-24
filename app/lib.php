@@ -89,7 +89,7 @@ function form_token(): string { $t = (string)time(); return $t . '.' . token_mac
 function token_error(string $tok): string {
     if (!preg_match('/^(\d{10})\.([0-9a-f]{64})$/', $tok, $m) || !hash_equals(token_mac($m[1]), $m[2]) || time() - (int)$m[1] > 86400)
         return 'انتهت صلاحية الصفحة. راجع بياناتك واضغط إرسال مرة أخرى.';
-    return time() - (int)$m[1] < 3 ? 'أُرسل الطلب بسرعة كبيرة. انتظر ثواني قليلة ثم أعد المحاولة.' : '';
+    return time() - (int)$m[1] < 3 ? 'أُرسل الطلب بسرعة كبيرة. انتظر ثوانٍ قليلة ثم أعد المحاولة.' : '';
 }
 
 /** One call to the test engine (Google Apps Script). null = no usable answer. */
@@ -114,25 +114,32 @@ function answer_and_continue(string $json, int $code = 200): void {
 
 /**
  * Sends one test step to the candidate's record. Steps go through a queue folder in order, so nothing is lost while the
- * hiring system is down: the next step (or the next visitor) sends what is waiting.
+ * hiring system is down: the next step (or the next visitor) sends what is waiting. One request sends at a time, the
+ * others only drop their step, and after a failure nobody tries for 20 seconds: a slow hiring system never holds up the test.
  */
 function note(?array $step): void {
     $dir = data_dir() . '/queue';
-    if (!is_dir($dir)) @mkdir($dir, 0700, true);
+    if (!is_dir($dir . '/failed')) @mkdir($dir . '/failed', 0700, true);
     if ($step) {
         $f = sprintf('%s/%.6F-%s', $dir, microtime(true), bin2hex(random_bytes(4)));
         file_put_contents($f . '.tmp', json_encode($step, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE)); rename($f . '.tmp', $f . '.json');
     }
-    $lock = fopen($dir . '/lock', 'c');
-    if (!$lock || !flock($lock, $step ? LOCK_EX : LOCK_EX | LOCK_NB)) return;
-    foreach (glob($dir . '/*.json') ?: [] as $f) {
-        $data = json_decode((string)file_get_contents($f), true);
-        if (is_array($data) && hub(['act' => 'test'] + $data, 20, $code) === null) {
-            if (!in_array($code, [400, 500], true)) break;   // not reachable: keep the order, try again later
-            @mkdir($dir . '/failed', 0700); rename($f, $dir . '/failed/' . basename($f));   // refused: one bad step must not hold up the others
-            continue;
+    $down = $dir . '/down';
+    $wait = function () use ($down): bool { clearstatcache(true, $down); return is_file($down) && time() - filemtime($down) < 20; };
+    while (($files = glob($dir . '/*.json') ?: []) && !$wait()) {
+        $lock = fopen($dir . '/lock', 'c');
+        if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) return;   // whoever holds it looks again before leaving
+        foreach ($files as $f) {
+            if (!is_file($f)) continue;
+            $data = json_decode((string)file_get_contents($f), true);
+            if (is_array($data) && hub(['act' => 'test'] + $data, 20, $code) === null) {
+                if ($code !== 400 && ($code !== 500 || time() - filemtime($f) < 6 * 3600)) { touch($down); break; }   // keep the order, try again later
+                rename($f, $dir . '/failed/' . basename($f));   // refused, or an error for hours: one bad step must not hold up the others
+                continue;
+            }
+            @unlink($f);
         }
-        @unlink($f);
+        fclose($lock);
     }
-    fclose($lock);
+    if (random_int(1, 50) === 1) foreach (glob($dir . '/failed/*') ?: [] as $f) if (filemtime($f) < time() - 30 * 86400) @unlink($f);
 }
